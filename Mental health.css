@@ -1,0 +1,1141 @@
+/* =================================
+   GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+:root {
+    --primary: #315b78;
+    --secondary: #6b9eaa;
+    --accent: #a8c9c3;
+    --light: #edf4f5;
+    --dark: #203747;
+    --text: #536575;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #243447;
+    background: #f7f9fc;
+    line-height: 1.6;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =================================
+   NAVBAR
+================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.logo span {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    display: block;
+    color: var(--secondary);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--secondary);
+}
+
+.language-btn {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 9px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.language-btn:hover {
+    background: var(--secondary);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 23px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   HERO
+================================= */
+
+.hero {
+    min-height: 570px;
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(25, 52, 70, 0.88), rgba(25, 52, 70, 0.35)),
+        url("https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero .eyebrow {
+    color: #c5e3dc;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero p:not(.eyebrow) {
+    max-width: 570px;
+    font-size: 17px;
+    margin-bottom: 30px;
+    color: #edf4f5;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: var(--secondary);
+    color: white;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   GENERAL SECTIONS
+================================= */
+
+.section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    color: var(--dark);
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 15px;
+}
+
+.section-heading > p:last-child {
+    color: var(--text);
+}
+
+
+/* =================================
+   PROBLEM CARDS
+================================= */
+
+.problem-grid,
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.info-card,
+.action-card {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(31, 59, 78, 0.07);
+    transition: 0.3s;
+}
+
+.info-card:hover,
+.action-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(31, 59, 78, 0.12);
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: var(--light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.info-card h3,
+.action-card h3 {
+    color: var(--dark);
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.info-card p,
+.action-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+
+/* =================================
+   VIDEO SECTIONS
+================================= */
+
+.video-section {
+    padding: 75px 8%;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 55px;
+    background: var(--light);
+}
+
+.video-section.reverse {
+    background: white;
+    grid-template-columns: 1.2fr 0.8fr;
+}
+
+.video-section.reverse .video-text {
+    order: 2;
+}
+
+.video-section.reverse .video-container {
+    order: 1;
+}
+
+.video-text h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 18px;
+}
+
+.video-text p:not(.eyebrow) {
+    color: var(--text);
+}
+
+.video-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 17px;
+    box-shadow: 0 10px 30px rgba(31, 59, 78, 0.15);
+    background: #dce7e9;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+
+/* =================================
+   MORAL CASE
+================================= */
+
+.moral-case-section {
+    padding: 90px 8%;
+    background: linear-gradient(180deg, #edf4f5, #f7f9fc);
+}
+
+.moral-header {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.moral-header h2 {
+    color: var(--dark);
+    font-size: clamp(32px, 4vw, 43px);
+    margin-bottom: 12px;
+}
+
+.moral-header > p {
+    color: var(--text);
+}
+
+.moral-intro {
+    max-width: 1050px;
+    margin: 0 auto 30px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: var(--dark);
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 12px 30px rgba(31, 59, 78, 0.15);
+}
+
+.moral-intro h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.moral-intro p {
+    color: #e2eeee;
+    font-size: 14px;
+}
+
+.moral-icon {
+    min-width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--secondary);
+    font-size: 32px;
+}
+
+.moral-content {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.moral-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 7px 22px rgba(31, 59, 78, 0.07);
+    border: 1px solid #e7eff0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.moral-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 30px rgba(31, 59, 78, 0.13);
+}
+
+.moral-card-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: var(--light);
+    color: var(--primary);
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.moral-card h3 {
+    color: var(--dark);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.moral-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.moral-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 15px 0;
+}
+
+.moral-tags span {
+    background: var(--light);
+    color: var(--primary);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dilemma-card {
+    border-top: 4px solid #6b9eaa;
+}
+
+.stakeholders-card {
+    border-top: 4px solid #a8c9c3;
+}
+
+.values-card {
+    border-top: 4px solid #91b4c5;
+}
+
+.solution-card {
+    border-top: 4px solid #315b78;
+}
+
+.moral-question {
+    max-width: 1050px;
+    margin: 30px auto 0;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: #dcebed;
+    border-radius: 18px;
+    color: var(--dark);
+}
+
+.moral-question > i {
+    font-size: 35px;
+    color: var(--primary);
+}
+
+.moral-question span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--primary);
+}
+
+.moral-question h3 {
+    font-size: 19px;
+    margin-top: 5px;
+}
+
+
+/* =================================
+   WHY MENTAL HEALTH MATTERS
+================================= */
+
+.impact-section {
+    background: #f0f5f6;
+}
+
+.impact-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-bottom: 30px;
+}
+
+.impact-btn {
+    border: 1px solid #b8cfd2;
+    background: white;
+    color: var(--primary);
+    border-radius: 25px;
+    padding: 13px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.impact-btn:hover,
+.impact-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.impact-detail {
+    max-width: 750px;
+    min-height: 210px;
+    margin: 0 auto;
+    padding: 32px;
+    background: white;
+    border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(31, 59, 78, 0.08);
+    animation: appear 0.35s ease;
+}
+
+.impact-detail h3 {
+    color: var(--dark);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.impact-detail p {
+    color: var(--text);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   CHARTS
+================================= */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.chart-card {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(31, 59, 78, 0.07);
+    min-width: 0;
+}
+
+.chart-card h3 {
+    color: var(--dark);
+    font-size: 17px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+
+.chart-note {
+    text-align: center;
+    color: var(--text);
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+
+/* =================================
+   ACTION SECTION
+================================= */
+
+.action-section {
+    background: white;
+}
+
+.action-card i {
+    display: block;
+    font-size: 27px;
+    color: var(--secondary);
+    margin-bottom: 20px;
+}
+
+
+/* =================================
+   SUPPORT
+================================= */
+
+.support-section {
+    padding: 90px 10%;
+    text-align: center;
+    color: white;
+    background: linear-gradient(120deg, #315b78, #6b9eaa);
+}
+
+.support-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.support-section .eyebrow {
+    color: #d4eee7;
+}
+
+.support-section h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    margin-bottom: 15px;
+}
+
+.support-section p {
+    margin-bottom: 25px;
+    color: #f0f7f7;
+}
+
+.support-section .primary-btn {
+    background: white;
+    color: var(--primary);
+}
+
+.support-section .primary-btn:hover {
+    background: var(--light);
+}
+
+
+/* =================================
+   FINAL MESSAGE
+================================= */
+
+.contact-section {
+    text-align: center;
+    background: var(--light);
+}
+
+.contact-section h2 {
+    font-size: 32px;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.contact-section p {
+    color: var(--text);
+}
+
+
+/* =================================
+   SURVEY
+================================= */
+
+.survey-section {
+    padding: 70px 8%;
+    text-align: center;
+    background: #edf4f5;
+}
+
+.survey-section h2 {
+    color: var(--dark);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.survey-section > p {
+    color: var(--text);
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+.survey-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.survey-btn:hover {
+    background: var(--secondary);
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   QR CODE
+================================= */
+
+.qr-container {
+    margin: 40px auto 0;
+    max-width: 350px;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(31, 59, 78, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.qr-container h3 {
+    color: var(--dark);
+    margin-bottom: 20px;
+}
+
+.qr-container img {
+    display: block;
+    width: 230px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 15px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.qr-container p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+
+/* =================================
+   FOOTER WITH REFERENCES
+================================= */
+
+.main-footer {
+    background: var(--dark);
+    color: white;
+    padding: 45px 8% 20px;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 30px;
+}
+
+.footer-about h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.footer-about p {
+    color: #c6d5dc;
+    font-size: 13px;
+    max-width: 300px;
+}
+
+.footer-references h4 {
+    color: #a8c9c3;
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+.footer-references ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-references li {
+    margin-bottom: 9px;
+}
+
+.footer-references a {
+    color: #dce8ec;
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.footer-references a:hover {
+    color: #a8c9c3;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 18px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #aebfc7;
+    font-size: 11px;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN - TABLETS
+================================= */
+
+@media (max-width: 950px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .navbar nav {
+        gap: 10px;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
+    }
+
+    .video-section,
+    .video-section.reverse {
+        gap: 30px;
+    }
+
+    .moral-case-container {
+        padding: 30px;
+    }
+
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN - MOBILE
+================================= */
+
+@media (max-width: 760px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+        margin-right: 12px;
+    }
+
+    .navbar nav {
+        display: none;
+        width: 100%;
+        order: 4;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 15px;
+    }
+
+    .navbar nav.show {
+        display: flex;
+    }
+
+    .navbar nav a {
+        width: 100%;
+        padding: 12px 0;
+        border-top: 1px solid #edf0f2;
+        font-size: 14px;
+    }
+
+    .language-btn {
+        order: 3;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 75px 7%;
+    }
+
+    .section {
+        padding: 65px 7%;
+    }
+
+    .problem-grid,
+    .action-grid,
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .video-section,
+    .video-section.reverse {
+        grid-template-columns: 1fr;
+        padding: 60px 7%;
+    }
+
+    .video-section.reverse .video-text,
+    .video-section.reverse .video-container {
+        order: initial;
+    }
+
+    .chart-container {
+        height: 270px;
+    }
+
+    .moral-case-section {
+        padding: 65px 7%;
+    }
+
+    .moral-content {
+        grid-template-columns: 1fr;
+    }
+
+    .moral-intro {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .moral-question {
+        padding: 23px;
+        align-items: flex-start;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .main-footer {
+        padding: 40px 7% 20px;
+    }
+
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN - SMALL PHONES
+================================= */
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .logo span {
+        font-size: 9px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero p:not(.eyebrow) {
+        font-size: 15px;
+    }
+
+    .impact-buttons {
+        flex-direction: column;
+    }
+
+    .impact-btn {
+        width: 100%;
+    }
+
+    .info-card,
+    .action-card,
+    .chart-card,
+    .impact-detail {
+        padding: 23px;
+    }
+
+    .support-section {
+        padding: 65px 7%;
+    }
+
+    .survey-section {
+        padding: 55px 7%;
+    }
+
+    .survey-section h2 {
+        font-size: 27px;
+    }
+
+    .qr-container {
+        padding: 20px;
+    }
+
+    .moral-card {
+        padding: 24px;
+    }
+
+    .moral-intro h3 {
+        font-size: 20px;
+    }
+
+    .moral-question h3 {
+        font-size: 16px;
+    }
+
+    .footer-about h3 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* =================================
+   PRIVATE COMMENTS
+================================= */
+
+.comments-section {
+    padding: 75px 8%;
+    background: #f7f9fc;
+}
+
+.comments-content {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.comments-content h2 {
+    color: var(--dark);
+    font-size: clamp(28px, 4vw, 36px);
+    margin-bottom: 12px;
+}
+
+.comments-intro {
+    max-width: 620px;
+    margin: 0 auto 28px;
+    color: var(--text);
+}
+
+.comments-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(31, 59, 78, 0.08);
+    text-align: left;
+}
+
+.comments-form label {
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.comments-form input:not([type="hidden"]),
+.comments-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd9de;
+    border-radius: 10px;
+    background: #fbfdfe;
+    color: var(--dark);
+    font: inherit;
+    resize: vertical;
+}
+
+.comments-form input:focus,
+.comments-form textarea:focus {
+    outline: 2px solid var(--secondary);
+    border-color: var(--secondary);
+}
+
+.comments-submit {
+    align-self: center;
+    margin-top: 10px;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    background: var(--primary);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.comments-submit:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.comments-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+.comment-status {
+    min-height: 24px;
+    margin-top: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--primary);
+}
+
+.comments-privacy {
+    margin-top: 16px;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.comments-honey {
+    position: absolute !important;
+    left: -5000px !important;
+    width: 1px !important;
+    height: 1px !important;
+}
+
+@media (max-width: 480px) {
+    .comments-section {
+        padding: 55px 7%;
+    }
+
+    .comments-form {
+        padding: 22px;
+    }
+
+    .comments-submit {
+        width: 100%;
+    }
+}
